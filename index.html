@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vladyslav Mandriuk — Portfolio</title>
+<meta name="claude:search" content="Dark personal portfolio website of a graphic and motion designer. On opening, a 3D-style acrylic keychain with the designer's cartoon portrait drops from the top of the screen on a metal chain and swings; visitors can grab and throw it. Huge condensed name type, red accent, film grain, a selected-work section grouped by client with horizontal galleries and a lightbox, a contact section with Telegram, email and QR code, and a skills list grouped by design, AI generation, editing and AI assistant tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c0a0b;--ink:#efe9e6;--mute:#8d8582;--red:#e3161d;--line:#2a2426}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(16px,4vw,48px);font-size:14px;color:var(--mute)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;letter-spacing:.02em}
+.brand svg{width:30px;height:22px}
+.links{display:flex;align-items:center;gap:22px}.links a{text-decoration:none;color:var(--ink)}.links a:hover{color:var(--red)}@media(max-width:560px){.links a{display:none}}
+.status{display:flex;align-items:center;gap:8px}
+.status i{width:8px;height:8px;border-radius:50%;background:#2bd46a;box-shadow:0 0 10px #2bd46a}
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(60% 55% at var(--gx,62%) 38%,#3a0a0c 0%,transparent 70%)}
+.name{position:absolute;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:clamp(96px,14vh,150px);margin:0;font:400 clamp(64px,15.5vw,270px)/.86 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.005em;color:var(--ink);user-select:none}
+.name span{display:block}
+.name span+span{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.intro{position:absolute;left:clamp(16px,4vw,48px);bottom:clamp(28px,4.5vh,48px);right:clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;color:var(--mute);font-size:15px}
+.intro b{color:var(--ink);font-weight:600}
+.hint{display:flex;align-items:center;gap:8px}
+.hint svg{width:18px;height:18px}
+@media(max-width:700px){.name{bottom:150px}.intro{font-size:14px}}
+#rig{position:absolute;inset:0;z-index:10;touch-action:pan-y}
+</style>
+<header class="hero" id="top">
+  <nav class="nav">
+    <div class="brand"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M2 20 L1 4 L9 11 L15 2 L21 11 L29 4 L28 20 Z" fill="none" stroke="#e3161d" stroke-width="2.6" stroke-linejoin="round"/></svg>Vladyslav Mandriuk</div>
+    <div class="links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a><span class="status"><i></i>Open to projects</span></div>
+  </nav>
+  <h1 class="name"><span>Vladyslav</span><span>Mandriuk</span></h1>
+  <div class="intro">
+    <div><b>Graphic Designer &amp; Motion</b> · SMM creatives, key visuals and AI video</div>
+    <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V5a2 2 0 0 1 4 0v6m0-1a2 2 0 0 1 4 0v2m0-1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg>Grab the keychain</div>
+  </div>
+  <canvas id="rig" aria-label="Keychain with Vladyslav's cartoon portrait hanging on a chain"></canvas>
+</header>
+
+<style>
+.work{padding:clamp(56px,9vw,110px) 0 0}
+.work .head{max-width:1240px;margin:0 auto 8px;padding:0 clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.work h2,.skills h2{font:400 clamp(36px,5vw,52px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+.nda{color:var(--mute);font-size:14px;margin:0}
+.client{border-top:1px solid var(--line);margin-top:40px;padding-top:24px}
+.client .meta{max-width:1240px;margin:0 auto 22px;padding:0 clamp(16px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:10px 40px;align-items:end}
+.client .tag{grid-column:1/-1;font:500 14px Inter,sans-serif;color:var(--red)}
+.client h3{margin:0;font:400 clamp(34px,4.6vw,56px)/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.client p{margin:0;color:var(--mute);font-size:15px;line-height:1.5;border-left:2px solid var(--red);padding-left:14px}
+@media(max-width:700px){.client .meta{grid-template-columns:minmax(0,1fr)}}
+.row{--pad:max(clamp(16px,4vw,48px),calc((100vw - 1240px)/2 + clamp(16px,4vw,48px)));display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 14px;scrollbar-width:thin;scrollbar-color:#3a3335 transparent}
+.row button{flex:none;scroll-snap-align:start;border:0;padding:0;background:#151213;cursor:zoom-in;border-radius:6px;overflow:hidden;height:clamp(300px,52vh,520px)}
+.row img{height:100%;width:auto;display:block;transition:transform .5s}
+.row button:hover img{transform:scale(1.03)}
+.vid{flex:none;scroll-snap-align:start;position:relative;height:clamp(300px,52vh,520px);border-radius:6px;overflow:hidden;background:#151213}
+.vid video{height:100%;width:auto;aspect-ratio:720/1290;object-fit:cover;display:block}
+.row .vid .snd{position:absolute;left:12px;bottom:12px;height:auto;padding:8px 14px;border-radius:20px;background:rgba(12,10,11,.75);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;border:1px solid #3a3335}
+.row button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(8,6,7,.94);display:none;align-items:center;justify-content:center;padding:56px 16px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+.lb button{position:absolute;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:#151213;color:var(--ink);font-size:22px;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .p{left:16px;top:50%}.lb .n{right:16px;top:50%}
+</style>
+<style>
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:clamp(14px,2vw,22px) 0;background:#0e0b0c}
+.mq .t{display:flex;align-items:center;width:max-content;will-change:transform}
+.mq span{font:400 clamp(44px,7vw,96px)/1 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;padding-right:.45em;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.mq span.f{color:var(--ink);-webkit-text-stroke:0}
+.mq span.r{display:flex;align-items:center;padding-right:.45em}.mq span.r svg{width:.75em;height:.75em;display:block}
+</style>
+<div class="mq" aria-label="Clients: KULT AFF, Traffic Devils, 1win, ONYX, Snatch Apps, aggent, GRYZ"><div class="t" id="mqt"></div></div>
+<section class="work" id="work">
+  <div class="head"><h2>Selected work</h2><p class="nda">Style examples · client projects are under NDA</p></div>
+  <div id="clients"></div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Work preview"><img id="lbimg" alt=""><button class="x" id="lbx" aria-label="Close">×</button><button class="p" id="lbp" aria-label="Previous">‹</button><button class="n" id="lbn" aria-label="Next">›</button></div>
+
+<style>
+.skills{padding:clamp(56px,9vw,110px) clamp(16px,4vw,48px);max-width:1240px;margin:0 auto}
+.skills h2{margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;border-top:1px solid var(--line)}
+.grp{padding:22px 20px 26px 0;border-bottom:1px solid var(--line)}
+.grp h3{margin:0 0 12px;font-size:14px;font-weight:500;color:var(--red)}
+.grp ul{list-style:none;margin:0;padding:0;font-size:20px;font-weight:600;line-height:1.5}
+.foot{padding:28px clamp(16px,4vw,48px) 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);text-align:center}
+</style>
+<section class="skills" id="skills">
+  <h2>Tools I work with</h2>
+  <div class="grid" id="grid"></div>
+</section>
+<style>
+.contact{border-top:1px solid var(--line);padding:clamp(64px,10vw,120px) clamp(16px,4vw,48px);max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 48px;align-items:center}
+.contact h2{font:400 clamp(48px,9vw,130px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 28px}
+.contact ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.contact li{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+.contact li span{color:var(--mute);font-size:14px;width:80px}
+.contact a{font-size:clamp(20px,2.4vw,28px);font-weight:600;text-decoration:none;border-bottom:2px solid var(--red)}
+.contact a:hover{color:var(--red)}
+.qrw{position:relative;z-index:60}.qr{width:180px;height:180px;display:block;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.qr+p{margin:8px 0 0;color:var(--mute);font-size:13px;text-align:center}
+@media(max-width:700px){.contact{grid-template-columns:minmax(0,1fr)}.qrw{display:none}}
+</style>
+<section class="contact" id="contact">
+  <div><h2>Let’s work together</h2>
+  <ul><li><span>Telegram</span><a href="https://t.me/madebyvm_design">@madebyvm_design</a></li>
+  <li><span>Email</span><a href="mailto:mandriukv@gmail.com">mandriukv@gmail.com</a></li></ul></div>
+  <div class="qrw"><img class="qr" src="w/qr_telegram.svg" width="180" height="180" alt="QR code for Telegram @madebyvm_design"><p>Scan for Telegram</p></div>
+</section>
+<footer class="foot">Vladyslav Mandriuk · Portfolio 2026 · graphic &amp; motion design</footer>
+
+<script>
+{
+const clients=[
+  ['KULT AFF','Affiliate community','Posters, key visuals and a post series: blackletter logo, condensed type and one red ink',[['kult_new-post','KULT — new post'],['kult_poster_text','A new wave of culture — poster'],['kult_knight','Ride KULT — knight key visual'],['kult_attire-lanyard','KULT attire — lanyard post'],['kult_reborn','Reborn — post'],['kult_become','Become — post'],['kult_hear-over-doubt','Hear over doubt — post'],['kult_ggate','KULT at G Gate — event post']]],
+  ['Traffic Devils','Media buying team','SMM posts in the team’s own language: type behind the mascot, mono labels, red tags',[['devils_rome_v2','All roads lead to profit — Rome'],['devils_times-of-refreshing','Times of refreshing — post'],['devils_office_v3','While you sleep, we work — office'],['devils_kto-takie','Who are the Devils — intro post'],['devils_team','Devils team — post'],['devils_escalator_v4','Only up, no way down — escalator'],['devils_night','Devils Night — anniversary poster'],['devils_signal','Devil’s signal — post']]],
+  ['1win','iGaming brand','Ad creatives, brand visuals and a hiring post in the 1win system',[['win_badge_post','We’re hiring — badge'],['win_flag_post','Raise your game — flag'],['win_logo_post','Bonus +500% — ad creative'],['win_final_post','Final — trophy key visual']]],
+  ['Other projects','Brands','Key visuals for Snatch Apps, ONYX and aggent',[['snatch_cards_text','Snatch Apps — Gem mint only, graded cards'],['aggent_post','aggent — Who’s behind the traffic?'],['onyx_v4_unbounded','ONYX — Built dark, made to shine']]],
+  ['SiGMA Rome motion','Traffic Devils · AI motion','AI motion announcing Traffic Devils at SiGMA Rome, next to the key frames it was built from',[['devils_sigma_motion','Devils will be at SiGMA Rome — AI motion','v'],['ai_colosseum-walk','Colosseum walk — key frame'],['ai_colosseum-wide','Colosseum, wide shot — key frame'],['ai_colosseum-climb','Climbing the Colosseum — key frame'],['ai_devils-flag','Devils flag — key frame']]],
+  ['GRYZ','Snack brand · one-off tasks','From storyboard to final motion for each GRYZ flavour: AI 3D animation in Higgsfield and Kling, on-screen copy and end cards',[['gryz_teriyaki','Chicken teriyaki — product motion','vm'],['gryz_risotto','Shrimp risotto — product motion','vm'],['gryz_pizza','Four cheese pizza — product motion','vm'],['gryz_padthai','Pad thai — product motion','vm'],['gryz_lasagna','Bolognese lasagna — product motion','vm']]]
+];
+const flat=[];
+document.getElementById('clients').innerHTML=clients.map(([n,k,d,ws])=>`<div class="client"><div class="meta"><span class="tag">${k}</span><h3>${n}</h3><p>${d}</p></div><div class="row">${ws.map(([f,a,t])=>{if(t==='v'||t==='vm')return `<div class="vid"><video src="w/${f}.mp4" poster="w/${f}_poster.webp" width="720" height="1290" muted playsinline preload="none" aria-label="${a}"></video>${t==='v'?'<button class="snd" aria-pressed="false">Sound on</button>':''}</div>`;const i=flat.push([f,a])-1;return `<button data-i="${i}" aria-label="Open: ${a}"><img src="w/${f}.webp" alt="${a}" loading="lazy" decoding="async"></button>`}).join('')}</div></div>`).join('');
+// videos of one row start together, from the first frame, and restart together
+document.querySelectorAll('#clients .row').forEach(row=>{
+  const vs=[...row.querySelectorAll('video')];if(!vs.length)return;
+  let on=false,ready=false,done=0;
+  const start=()=>{done=0;vs.forEach(v=>{v.currentTime=0});Promise.all(vs.map(v=>v.play().catch(()=>{})))};
+  const prep=()=>ready?Promise.resolve():Promise.all(vs.map(v=>new Promise(r=>{v.preload='auto';if(v.readyState>=3)return r();v.addEventListener('canplaythrough',r,{once:true});v.load();setTimeout(r,6000)}))).then(()=>{ready=true});
+  vs.forEach(v=>v.addEventListener('ended',()=>{if(++done>=vs.length&&on)start()}));
+  new IntersectionObserver(([e])=>{
+    if(e.isIntersecting){on=true;prep().then(()=>{if(on)start()})}
+    else{on=false;vs.forEach(v=>v.pause())}
+  },{threshold:.3}).observe(row);
+});
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');let cur=0,lastFocus=null;
+const show=i=>{cur=(i+flat.length)%flat.length;lbimg.src='w/'+flat[cur][0]+'.webp';lbimg.alt=flat[cur][1]};
+const open=i=>{lastFocus=document.activeElement;show(i);lb.classList.add('on');document.getElementById('lbx').focus()};
+const close=()=>{lb.classList.remove('on');lastFocus&&lastFocus.focus()};
+document.getElementById('clients').addEventListener('click',e=>{const sb=e.target.closest('.snd');if(sb){const v=sb.previousElementSibling;v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});sb.textContent=v.muted?'Sound on':'Sound off';sb.setAttribute('aria-pressed',String(!v.muted));return}const b=e.target.closest('button[data-i]');if(b)open(+b.dataset.i)});
+document.getElementById('lbx').onclick=close;document.getElementById('lbp').onclick=()=>show(cur-1);document.getElementById('lbn').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+const groups=[
+  ['Design',['Photoshop','Illustrator','Figma','Canva']],
+  ['AI generation',['Higgsfield','Nano Banana','Kling','Seedance']],
+  ['Editing',['After Effects','Premiere Pro']],
+  ['AI assistants',['Claude','ChatGPT','Gemini']]
+];
+document.getElementById('grid').innerHTML=groups.map(([h,l])=>`<div class="grp"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const cv=document.getElementById('rig'),ctx=cv.getContext('2d'),hero=cv.parentElement;
+const img=new Image();img.src='keychain.webp';
+const IW=800,IH=1004,PIV=[0.714,0.016],COM=[0.6,0.6];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,dpr,kw,kh,anchor,seg,N=14,pts=[],C,restAng,rd,drag=null,started=false;
+
+function size(){
+  dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+  kw=Math.min(W<700?W*0.6:W*0.245,420);kh=kw*IH/IW;
+  const ax=W<700?W*0.5:W*0.825;hero.style.setProperty('--gx',(ax/W*100)+'%');
+  anchor={x:ax,y:-14};
+  seg=(H*(W<700?0.1:0.13)+14)/N;
+  const dx=(COM[0]-PIV[0])*kw,dy=(COM[1]-PIV[1])*kh;rd=Math.hypot(dx,dy);restAng=Math.atan2(dy,dx);
+}
+function reset(drop){
+  pts=[];
+  for(let i=0;i<=N;i++){
+    const y=drop?anchor.y-seg*0.85*i:anchor.y+seg*i;
+    const p={x:anchor.x,y,px:anchor.x,py:y,w:i==0?0:1};pts.push(p);
+  }
+  const P=pts[N];
+  const off=drop?(W<700?14:28):0;
+  C={x:P.x+Math.cos(restAng)*rd+off,y:P.y+Math.sin(restAng)*rd,px:0,py:0,w:1/7};
+  C.px=C.x;C.py=C.y;
+}
+function link(a,b,len){
+  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-6,diff=(d-len)/d,s=a.w+b.w;if(!s)return;
+  if(len<d||true){a.x+=dx*diff*a.w/s;a.y+=dy*diff*a.w/s;b.x-=dx*diff*b.w/s;b.y-=dy*diff*b.w/s}
+}
+function step(dt){
+  const g=2600,all=[...pts,C];
+  for(const p of all){if(!p.w)continue;const vx=(p.x-p.px)*0.989,vy=(p.y-p.py)*0.989;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+g*dt*dt}
+  if(drag){C.x+=(drag.x-C.x)*0.5;C.y+=(drag.y-C.y)*0.5}
+  pts[0].x=anchor.x;pts[0].y=anchor.y;
+  for(let k=0;k<14;k++){
+    for(let i=0;i<N;i++){const a=pts[i],b=pts[i+1],d=Math.hypot(b.x-a.x,b.y-a.y);if(d>seg)link(a,b,seg)}
+    link(pts[N],C,rd);
+  }
+}
+function drawChain(){
+  for(let i=0;i<N;i++){
+    const a=pts[i],b=pts[i+1],ang=Math.atan2(b.y-a.y,b.x-a.x),len=Math.hypot(b.x-a.x,b.y-a.y)+seg*0.35;
+    ctx.save();ctx.translate((a.x+b.x)/2,(a.y+b.y)/2);ctx.rotate(ang);
+    const wd=i%2?seg*0.18:seg*0.48,r=Math.max(wd/2,1.5);
+    ctx.lineWidth=Math.max(2.2,seg*0.17);
+    const gr=ctx.createLinearGradient(0,-wd/2,0,wd/2);gr.addColorStop(0,'#f4f6f8');gr.addColorStop(.5,'#8d939a');gr.addColorStop(1,'#d8dce0');
+    ctx.strokeStyle=gr;ctx.beginPath();ctx.roundRect(-len/2,-wd/2,len,wd,r);ctx.stroke();ctx.restore();
+  }
+}
+function body(){const P=pts[N];return{P,ang:Math.atan2(C.y-P.y,C.x-P.x)-restAng}}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  drawChain();
+  const {P,ang}=body();
+  ctx.save();ctx.translate(P.x,P.y);ctx.rotate(ang);
+  ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=40;ctx.shadowOffsetY=24;
+  if(img.complete)ctx.drawImage(img,-PIV[0]*kw,-PIV[1]*kh,kw,kh);
+  ctx.restore();
+}
+function local(x,y){const {P,ang}=body();const dx=x-P.x,dy=y-P.y,c=Math.cos(-ang),s=Math.sin(-ang);return [(dx*c-dy*s)/kw+PIV[0],(dx*s+dy*c)/kh+PIV[1]]}
+function pos(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+const hit=p=>{const [u,v]=local(p.x,p.y);return u>0.02&&u<0.98&&v>0.15&&v<0.98};
+cv.addEventListener('touchstart',e=>{const t=e.touches[0],r=cv.getBoundingClientRect();if(hit({x:t.clientX-r.left,y:t.clientY-r.top}))e.preventDefault()},{passive:false});
+cv.addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
+cv.addEventListener('pointerdown',e=>{const p=pos(e);if(hit(p)){drag=p;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'}});
+cv.addEventListener('pointermove',e=>{const p=pos(e);if(drag){drag.x=p.x;drag.y=p.y;return}const [u,v]=local(p.x,p.y);cv.style.cursor=(u>0.02&&u<0.98&&v>0.15&&v<0.98)?'grab':'default'});
+const up=()=>{drag=null;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+let last=0,acc=0;const DT=1/120;
+function loop(t){
+  if(!C){requestAnimationFrame(loop);return}
+  if(!last)last=t;acc+=Math.min((t-last)/1000,0.05);last=t;
+  while(acc>=DT){step(DT);acc-=DT}
+  draw();requestAnimationFrame(loop);
+}
+const ro=new ResizeObserver(()=>{const first=!W;size();reset(first&&!reduce)});ro.observe(hero);
+img.onload=()=>{if(!started){started=true;requestAnimationFrame(loop)}};
+if(img.complete&&!started){started=true;requestAnimationFrame(loop)}
+}
+</script>
+<style>
+.split .ch{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.04em}
+.split.in .ch{transform:none}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.split .ch,.rv{transform:none!important;opacity:1!important}}
+</style>
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 1. client marquee, constant speed */
+const names=['KULT AFF','Traffic Devils','1win','ONYX','Snatch Apps','aggent','GRYZ'];
+const t=document.getElementById('mqt');
+const seq=names.map((n,i)=>`<span class="${i%2?'':'f'}">${n}</span><span class="r" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0C10.6 6.2 13.8 9.4 20 10 13.8 10.6 10.6 13.8 10 20 9.4 13.8 6.2 10.6 0 10 6.2 9.4 9.4 6.2 10 0Z" fill="#e3161d"/></svg></span>`).join('');
+t.innerHTML=seq+seq;
+let x=0,last=performance.now();
+const tick=now=>{const dt=Math.min(50,now-last);last=now;x-=reduce?0:dt*0.06;const half=t.scrollWidth/2;if(-x>=half)x+=half;t.style.transform=`translateX(${x}px)`;requestAnimationFrame(tick)};requestAnimationFrame(tick);
+/* 2. reveal: headings rise letter by letter, works and blocks slide up */
+const split=el=>{const words=el.textContent.trim().split(/\s+/);let k=0;el.setAttribute('aria-label',el.textContent.trim());el.innerHTML=words.map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="ch" style="transition-delay:${(k++)*22}ms">${c}</span>`).join('')}</span>`).join(' ');el.classList.add('split')};
+document.querySelectorAll('.work h2,.client h3,.skills h2,.contact h2').forEach(split);
+document.querySelectorAll('.client .row').forEach(r=>[...r.children].forEach((c,i)=>{c.classList.add('rv');c.style.transitionDelay=Math.min(i,5)*70+'ms'}));
+document.querySelectorAll('.client .tag,.client p,.nda,.skills .grid>*,.contact a,.qrw').forEach(e=>e.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.split,.rv').forEach(e=>io.observe(e));
+})();
+</script>
+</body>
+</html>
