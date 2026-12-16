@@ -34,17 +34,26 @@ a{color:inherit}
 .nav{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(16px,4vw,48px);font-size:14px;color:var(--mute)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;letter-spacing:.02em}
 .brand svg{width:30px;height:22px}
-.links{display:flex;align-items:center;gap:22px}.links a{text-decoration:none;color:var(--ink)}.links a:hover{color:var(--red)}@media(max-width:560px){.links a{display:none}}
-.status{display:flex;align-items:center;gap:8px}
-.status i{width:8px;height:8px;border-radius:50%;background:#2bd46a;box-shadow:0 0 10px #2bd46a}
+.links{display:flex;align-items:center;gap:22px}.links a{text-decoration:none;color:var(--ink)}.links a:hover{color:var(--red)}@media(max-width:560px){.links a:not(.status){display:none}}
+.status{display:inline-flex;align-items:center;gap:9px;padding:8px 14px 8px 12px;border:1px solid #3a3335;border-radius:999px;background:rgba(20,16,17,.55);color:var(--ink)!important;font-weight:600;letter-spacing:.01em;text-decoration:none;transition:border-color .25s,background .25s}
+.status i{position:relative;width:8px;height:8px;border-radius:50%;background:#2bd46a;box-shadow:0 0 8px #2bd46a}
+.status i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #2bd46a;opacity:0;animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:.7}80%,100%{transform:scale(1.6);opacity:0}}
+.status svg{width:12px;height:12px;margin-left:2px;opacity:.6;transition:transform .25s,opacity .25s}
+.status:hover{border-color:var(--red);background:rgba(227,22,29,.08)}
+.status:hover svg{transform:translate(2px,-2px);opacity:1}
+.status,.brand{white-space:nowrap}
+@media(max-width:560px){.status{padding:6px 11px 6px 10px;font-size:12.5px;gap:7px}.status svg{width:10px;height:10px}.brand{font-size:13px}}
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(60% 55% at var(--gx,62%) 38%,#3a0a0c 0%,transparent 70%)}
 .name{position:absolute;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:clamp(96px,14vh,150px);margin:0;font:400 clamp(64px,15.5vw,270px)/.86 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.005em;color:var(--ink);user-select:none}
 .name span{display:block}
 .name span+span{color:transparent;-webkit-text-stroke:2px var(--ink)}
 .intro{position:absolute;left:clamp(16px,4vw,48px);bottom:clamp(28px,4.5vh,48px);right:clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;color:var(--mute);font-size:15px}
 .intro b{color:var(--ink);font-weight:600}
-.hint{display:flex;align-items:center;gap:8px}
-.hint svg{width:18px;height:18px}
+.hint{display:flex;align-items:center;gap:9px;padding:9px 16px 9px 12px;border:1px solid #3a3335;border-radius:999px;background:rgba(20,16,17,.55);color:var(--ink);font-weight:600;transition:opacity .6s,transform .6s}
+.hint svg{width:20px;height:20px;color:var(--red);transform-origin:45% 90%;animation:tap 1.8s ease-in-out infinite}
+@keyframes tap{0%,60%,100%{transform:rotate(0) translateY(0)}15%{transform:rotate(-14deg) translateY(-2px)}30%{transform:rotate(10deg) translateY(1px)}45%{transform:rotate(-6deg)}}
+.hint.gone{opacity:0;transform:translateY(8px);pointer-events:none}
 @media(max-width:700px){.name{bottom:150px}.intro{font-size:14px}}
 #rig{position:absolute;inset:0;z-index:10;touch-action:pan-y}
 .hcta{display:none}
@@ -62,7 +71,7 @@ a{color:inherit}
 <header class="hero" id="top">
   <nav class="nav">
     <div class="brand"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M2 20 L1 4 L9 11 L15 2 L21 11 L29 4 L28 20 Z" fill="none" stroke="#e3161d" stroke-width="2.6" stroke-linejoin="round"/></svg>Vladyslav Mandriuk</div>
-    <div class="links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a><span class="status"><i></i>Open to projects</span></div>
+    <div class="links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a class="status" href="https://t.me/madebyvm_design" target="_blank" rel="noopener" aria-label="Open to projects — message me on Telegram"><i></i>Open to projects<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></div>
   </nav>
   <h1 class="name"><span>Vladyslav</span><span>Mandriuk</span></h1>
   <div class="intro">
@@ -266,7 +275,7 @@ function pos(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e
 const hit=p=>{const [u,v]=local(p.x,p.y);return u>0.02&&u<0.98&&v>0.15&&v<0.98};
 cv.addEventListener('touchstart',e=>{const t=e.touches[0],r=cv.getBoundingClientRect();if(hit({x:t.clientX-r.left,y:t.clientY-r.top}))e.preventDefault()},{passive:false});
 cv.addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
-cv.addEventListener('pointerdown',e=>{const p=pos(e);if(hit(p)){drag=p;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'}});
+cv.addEventListener('pointerdown',e=>{const p=pos(e);if(hit(p)){drag=p;const hn=document.querySelector('.hint');if(hn)hn.classList.add('gone');cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'}});
 cv.addEventListener('pointermove',e=>{const p=pos(e);if(drag){drag.x=p.x;drag.y=p.y;return}const [u,v]=local(p.x,p.y);cv.style.cursor=(u>0.02&&u<0.98&&v>0.15&&v<0.98)?'grab':'default'});
 const up=()=>{drag=null;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 let last=0,acc=0;const DT=1/120;
