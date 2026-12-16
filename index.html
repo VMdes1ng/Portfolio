@@ -83,10 +83,12 @@ a{color:inherit}
 </header>
 
 <style>
-.work{padding:clamp(56px,9vw,110px) 0 0}
-.work .head{max-width:1240px;margin:0 auto 8px;padding:0 clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.work{padding:clamp(36px,5vw,64px) 0 0}
+.work .head{max-width:1240px;margin:0 auto 8px;padding:0 clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:18px;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .work h2,.skills h2{font:400 clamp(36px,5vw,52px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
-.nda{color:var(--mute);font-size:14px;margin:0}
+.work .head h2{font-size:clamp(48px,9vw,130px);line-height:.9}
+
+.nda{display:inline-flex;align-items:center;gap:10px;margin:0;padding:8px 14px 8px 11px;border:1px solid #3a3335;border-radius:999px;background:rgba(20,16,17,.55);font-size:13.5px;color:var(--mute);white-space:nowrap}.nda svg{width:15px;height:15px;color:var(--red);flex:none}.nda b{color:var(--ink);font-weight:600}.nda i{width:1px;height:14px;background:#3a3335}@media(max-width:560px){.nda{font-size:12.5px;gap:8px;padding:7px 12px 7px 10px}}
 .client{border-top:1px solid var(--line);margin-top:40px;padding-top:24px}
 .client .meta{max-width:1240px;margin:0 auto 22px;padding:0 clamp(16px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:10px 40px;align-items:end}
 .client .tag{grid-column:1/-1;font:500 14px Inter,sans-serif;color:var(--red)}
@@ -116,7 +118,7 @@ a{color:inherit}
 </style>
 <div class="mq" aria-label="Clients: KULT AFF, Traffic Devils, 1win, Mellstroy Partners, ONYX, Snatch Apps, aggent, GRYZ"><div class="t" id="mqt"></div></div>
 <section class="work" id="work">
-  <div class="head"><h2>Selected work</h2><p class="nda">Style examples · client projects are under NDA</p></div>
+  <div class="head"><h2>Selected work</h2><p class="nda"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><b>Style examples</b><i aria-hidden="true"></i>client projects are under NDA</p></div>
   <div id="clients"></div>
 </section>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Work preview"><img id="lbimg" alt=""><button class="x" id="lbx" aria-label="Close">×</button><button class="p" id="lbp" aria-label="Previous">‹</button><button class="n" id="lbn" aria-label="Next">›</button></div>
