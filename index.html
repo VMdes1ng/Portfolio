@@ -26,6 +26,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,s
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.nda.v2,.nda.v4{border:0;background:none;padding:0;border-radius:0;margin:0;white-space:nowrap}
+.nda[data-v]{display:none!important}.nda.v4{display:flex!important}@media(max-width:560px){.nda.v4{display:none!important}.nda.v2{display:flex!important}}
+.nda.v2{align-items:center;gap:10px;font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}.nda.v2 i{width:7px;height:7px;background:var(--red);flex:none}.nda.v2 span{color:#4a4244}
+
+.nda.v4{align-items:center;gap:6px;font:500 14px Inter,sans-serif;color:var(--mute)}.nda.v4 span{background:var(--red);color:#fff;padding:2px 8px;font-weight:600}
+@media(max-width:560px){.nda.v2{font-size:10px;letter-spacing:.1em;gap:8px}.nda.v4{font-size:13px}}
 </style>
 </head>
 <body>
@@ -118,7 +124,7 @@ a{color:inherit}
 </style>
 <div class="mq" aria-label="Clients: KULT AFF, Traffic Devils, 1win, Mellstroy Partners, ONYX, Snatch Apps, aggent, GRYZ"><div class="t" id="mqt"></div></div>
 <section class="work" id="work">
-  <div class="head"><h2>Selected work</h2><p class="nda"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><b>Style examples</b><i aria-hidden="true"></i>client projects are under NDA</p></div>
+  <div class="head"><h2>Selected work</h2><p class="nda v2" data-v="2"><i></i>Style examples<span>—</span>client work under NDA</p><p class="nda v4" data-v="4">Style examples · client projects are <span>under NDA</span></p></div>
   <div id="clients"></div>
 </section>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Work preview"><img id="lbimg" alt=""><button class="x" id="lbx" aria-label="Close">×</button><button class="p" id="lbp" aria-label="Previous">‹</button><button class="n" id="lbn" aria-label="Next">›</button></div>
