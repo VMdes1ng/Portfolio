@@ -47,6 +47,17 @@ a{color:inherit}
 .hint svg{width:18px;height:18px}
 @media(max-width:700px){.name{bottom:150px}.intro{font-size:14px}}
 #rig{position:absolute;inset:0;z-index:10;touch-action:pan-y}
+.hcta{display:none}
+@media(max-width:560px){
+  .name{bottom:212px}
+  .intro{z-index:15;bottom:24px;flex-direction:column;align-items:flex-start;gap:14px}
+  .hcta{display:flex;gap:10px;width:100%}
+  .hcta a{flex:1;display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;font:600 15px/1 Inter,sans-serif;padding:15px 16px;border-radius:12px}
+  .hcta a svg{width:18px;height:18px}
+  .hcta .p{background:var(--red);color:#fff;box-shadow:0 10px 26px rgba(227,22,29,.35)}
+  .hcta .s{border:1px solid #3a3335;color:var(--ink);flex:0 0 auto}
+  .hint{display:none}
+}
 </style>
 <header class="hero" id="top">
   <nav class="nav">
@@ -57,6 +68,7 @@ a{color:inherit}
   <div class="intro">
     <div><b>Graphic Designer &amp; Motion</b> · SMM creatives, key visuals and AI video</div>
     <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V5a2 2 0 0 1 4 0v6m0-1a2 2 0 0 1 4 0v2m0-1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg>Grab the keychain</div>
+    <div class="hcta"><a class="p" href="https://t.me/madebyvm_design" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.7 12.9 2 11.4c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5Z"/></svg>Let’s talk</a><a class="s" href="mailto:mandriukv@gmail.com">Email</a></div>
   </div>
   <canvas id="rig" aria-label="Keychain with Vladyslav's cartoon portrait hanging on a chain"></canvas>
 </header>
@@ -93,7 +105,7 @@ a{color:inherit}
 .mq span.f{color:var(--ink);-webkit-text-stroke:0}
 .mq span.r{display:flex;align-items:center;padding-right:.45em}.mq span.r svg{width:.75em;height:.75em;display:block}
 </style>
-<div class="mq" aria-label="Clients: KULT AFF, Traffic Devils, 1win, ONYX, Snatch Apps, aggent, GRYZ"><div class="t" id="mqt"></div></div>
+<div class="mq" aria-label="Clients: KULT AFF, Traffic Devils, 1win, Mellstroy Partners, ONYX, Snatch Apps, aggent, GRYZ"><div class="t" id="mqt"></div></div>
 <section class="work" id="work">
   <div class="head"><h2>Selected work</h2><p class="nda">Style examples · client projects are under NDA</p></div>
   <div id="clients"></div>
@@ -135,11 +147,12 @@ a{color:inherit}
 
 <script>
 {
-const DIM={"ai_devils-flag":[774,1400],"kult_poster_text":[1050,1400],"kult_knight":[1050,1400],"kult_ggate":[1080,1350],"win_flag_post":[1080,1350],"kult_reborn":[1080,1350],"devils_signal":[1080,1350],"win_final_post":[1050,1400],"kult_become":[1080,1350],"ai_colosseum-climb":[781,1400],"kult_join_v3":[1400,788],"onyx_v4_unbounded":[1050,1400],"kult_hear-over-doubt":[1080,1350],"devils_times-of-refreshing":[1080,1350],"poster_die-krogers":[1080,1350],"devils_rome_v2":[1050,1400],"devils_night":[1080,1350],"devils_now-hiring":[1080,1350],"devils_team":[1080,1350],"devils_kto-takie":[1080,1350],"win_badge_post":[1080,1350],"devils_escalator_v4":[1080,1440],"kult_attire-lanyard":[1080,1350],"aggent_post":[1050,1400],"ai_colosseum-wide":[781,1400],"snatch_cards_text":[1050,1400],"ai_colosseum-walk":[796,1400],"devils_office_v3":[788,1400],"win_logo_post":[1080,1350],"snatch_first":[1400,788],"devils_escalator_v3":[1050,1400],"kult_new-post":[1080,1350]};
+const DIM={"ai_devils-flag":[774,1400],"kult_poster_text":[1050,1400],"kult_knight":[1050,1400],"kult_ggate":[1080,1350],"win_flag_post":[1080,1350],"kult_reborn":[1080,1350],"devils_signal":[1080,1350],"win_final_post":[1050,1400],"kult_become":[1080,1350],"ai_colosseum-climb":[781,1400],"kult_join_v3":[1400,788],"onyx_v4_unbounded":[1050,1400],"kult_hear-over-doubt":[1080,1350],"devils_times-of-refreshing":[1080,1350],"mell_join-2027":[1080,1350],"poster_die-krogers":[1080,1350],"devils_rome_v2":[1050,1400],"devils_night":[1080,1350],"devils_now-hiring":[1080,1350],"devils_team":[1080,1350],"devils_kto-takie":[1080,1350],"win_badge_post":[1080,1350],"devils_escalator_v4":[1080,1440],"kult_attire-lanyard":[1080,1350],"mell_partner-of-the-year":[1080,1350],"aggent_post":[1050,1400],"mell_boar-office":[1080,1350],"ai_colosseum-wide":[781,1400],"snatch_cards_text":[1050,1400],"mell_year-in-review":[1080,1350],"ai_colosseum-walk":[796,1400],"devils_office_v3":[788,1400],"win_logo_post":[1080,1350],"snatch_first":[1400,788],"devils_escalator_v3":[1050,1400],"mell_snow-rooftop":[1080,1350],"kult_new-post":[1080,1350]};
 const clients=[
   ['KULT AFF','Affiliate community','Posters, key visuals and a post series: blackletter logo, condensed type and one red ink',[['kult_new-post','KULT — new post'],['kult_poster_text','A new wave of culture — poster'],['kult_knight','Ride KULT — knight key visual'],['kult_attire-lanyard','KULT attire — lanyard post'],['kult_reborn','Reborn — post'],['kult_become','Become — post'],['kult_hear-over-doubt','Hear over doubt — post'],['kult_ggate','KULT at G Gate — event post']]],
   ['Traffic Devils','Media buying team','SMM posts in the team’s own language: type behind the mascot, mono labels, red tags',[['devils_rome_v2','All roads lead to profit — Rome'],['devils_times-of-refreshing','Times of refreshing — post'],['devils_office_v3','While you sleep, we work — office'],['devils_kto-takie','Who are the Devils — intro post'],['devils_team','Devils team — post'],['devils_escalator_v4','Only up, no way down — escalator'],['devils_night','Devils Night — anniversary poster'],['devils_signal','Devil’s signal — post']]],
   ['1win','iGaming brand','Ad creatives, brand visuals and a hiring post in the 1win system',[['win_badge_post','We’re hiring — badge'],['win_flag_post','Raise your game — flag'],['win_logo_post','Bonus +500% — ad creative'],['win_final_post','Final — trophy key visual']]],
+  ['Mellstroy Partners','iGaming affiliate','Holiday series in the brand’s own style: 3D mascots generated in ChatGPT, then layout, type and a year-end carousel',[['mell_partner-of-the-year','Partner of the year — carousel cover'],['mell_year-in-review','Year in review — carousel slide 2'],['mell_join-2027','Join in 2027 — carousel slide 3'],['mell_snow-rooftop','Snow is falling, traffic too — post'],['mell_boar-office','Chart up, mood too — post']]],
   ['Other projects','Brands','Key visuals for Snatch Apps, ONYX and aggent',[['snatch_cards_text','Snatch Apps — Gem mint only, graded cards'],['aggent_post','aggent — Who’s behind the traffic?'],['onyx_v4_unbounded','ONYX — Built dark, made to shine']]],
   ['SiGMA Rome motion','Traffic Devils · AI motion','AI motion announcing Traffic Devils at SiGMA Rome, next to the key frames it was built from',[['devils_sigma_motion','Devils will be at SiGMA Rome — AI motion','v'],['ai_colosseum-walk','Colosseum walk — key frame'],['ai_colosseum-wide','Colosseum, wide shot — key frame'],['ai_colosseum-climb','Climbing the Colosseum — key frame'],['ai_devils-flag','Devils flag — key frame']]],
   ['GRYZ','Snack brand · one-off tasks','From storyboard to final motion for each GRYZ flavour: AI 3D animation in Higgsfield and Kling, on-screen copy and end cards',[['gryz_teriyaki','Chicken teriyaki — product motion','vm'],['gryz_risotto','Shrimp risotto — product motion','vm'],['gryz_pizza','Four cheese pizza — product motion','vm'],['gryz_padthai','Pad thai — product motion','vm'],['gryz_lasagna','Bolognese lasagna — product motion','vm']]]
@@ -280,7 +293,7 @@ if(img.complete&&!started){started=true;requestAnimationFrame(loop)}
 (()=>{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 1. client marquee, constant speed */
-const names=['KULT AFF','Traffic Devils','1win','ONYX','Snatch Apps','aggent','GRYZ'];
+const names=['KULT AFF','Traffic Devils','1win','Mellstroy Partners','ONYX','Snatch Apps','aggent','GRYZ'];
 const t=document.getElementById('mqt');
 const seq=names.map((n,i)=>`<span class="${i%2?'':'f'}">${n}</span><span class="r" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0C10.6 6.2 13.8 9.4 20 10 13.8 10.6 10.6 13.8 10 20 9.4 13.8 6.2 10.6 0 10 6.2 9.4 9.4 6.2 10 0Z" fill="#e3161d"/></svg></span>`).join('');
 t.innerHTML=seq+seq;
@@ -295,5 +308,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.split,.rv').forEach(e=>io.observe(e));
 })();
 </script>
+
 </body>
 </html>
