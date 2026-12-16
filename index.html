@@ -150,6 +150,7 @@ a{color:inherit}
 .grp h3{margin:0 0 12px;font-size:14px;font-weight:500;color:var(--red)}
 .grp ul{list-style:none;margin:0;padding:0;font-size:20px;font-weight:600;line-height:1.5}
 .foot{padding:28px clamp(16px,4vw,48px) 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);text-align:center}
+@media(max-width:560px){.foot .fs{display:none}.foot .fl{display:block;margin-top:2px}.grid{grid-template-columns:1fr 1fr}.grp{padding:20px 12px 22px 0}.grp ul{font-size:17px}.skills h2{text-align:center}.grp{text-align:center;padding:20px 6px 22px}}
 </style>
 <section class="skills" id="skills">
   <h2>Tools I work with</h2>
@@ -173,7 +174,7 @@ a{color:inherit}
   <li><span>Email</span><a href="mailto:mandriukv@gmail.com">mandriukv@gmail.com</a></li></ul></div>
   <div class="qrw"><img class="qr" src="w/qr_telegram.svg" width="180" height="180" alt="QR code for Telegram @madebyvm_design"><p>Scan for Telegram</p></div>
 </section>
-<footer class="foot">Vladyslav Mandriuk · Portfolio 2026 · graphic &amp; motion design</footer>
+<footer class="foot">Vladyslav Mandriuk · Portfolio 2026<span class="fs"> · </span><span class="fl">graphic &amp; motion design</span></footer>
 
 <script>
 {
@@ -188,7 +189,7 @@ const clients=[
   ['GRYZ','Snack brand · one-off tasks','From storyboard to final motion for each GRYZ flavour: AI 3D animation in Higgsfield and Kling, on-screen copy and end cards',[['gryz_teriyaki','Chicken teriyaki — product motion','vm'],['gryz_risotto','Shrimp risotto — product motion','vm'],['gryz_pizza','Four cheese pizza — product motion','vm'],['gryz_padthai','Pad thai — product motion','vm'],['gryz_lasagna','Bolognese lasagna — product motion','vm']]]
 ];
 const flat=[];
-document.getElementById('clients').innerHTML=clients.map(([n,k,d,ws])=>`<div class="client"><div class="meta"><span class="tag">${k}</span><h3>${n}</h3><p>${d}</p></div><div class="row">${ws.map(([f,a,t])=>{if(t==='v'||t==='vm')return `<div class="vid"><video src="w/${f}.mp4" poster="w/${f}_poster.webp" width="720" height="1290" muted playsinline preload="none" aria-label="${a}"></video>${t==='v'?'<button class="snd" aria-pressed="false">Sound on</button>':''}</div>`;const i=flat.push([f,a])-1;return `<button data-i="${i}" aria-label="Open: ${a}"><img src="w/${f}.webp" alt="${a}" loading="lazy" decoding="async"${DIM[f]?` width="${DIM[f][0]}" height="${DIM[f][1]}" style="aspect-ratio:${DIM[f][0]}/${DIM[f][1]}"`:''}></button>`}).join('')}</div></div>`).join('');
+document.getElementById('clients').innerHTML=clients.map(([n,k,d,ws])=>`<div class="client"><div class="meta"><span class="tag">${k}</span><h3>${n}</h3><p>${d}</p></div><div class="row">${ws.map(([f,a,t])=>{if(t==='v'||t==='vm')return `<div class="vid"><video src="w/${f}.mp4" poster="w/${f}_poster.webp" width="720" height="1290" muted playsinline preload="none" aria-label="${a}"></video></div>`;const i=flat.push([f,a])-1;return `<button data-i="${i}" aria-label="Open: ${a}"><img src="w/${f}.webp" alt="${a}" loading="lazy" decoding="async"${DIM[f]?` width="${DIM[f][0]}" height="${DIM[f][1]}" style="aspect-ratio:${DIM[f][0]}/${DIM[f][1]}"`:''}></button>`}).join('')}</div></div>`).join('');
 // keep every row on its first work until the visitor scrolls it
 document.querySelectorAll('#clients .row').forEach(r=>{let touched=false;
   let sx=0,sy=0;
@@ -226,7 +227,7 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 const groups=[
   ['Design',['Photoshop','Illustrator','Figma','Canva']],
   ['AI generation',['Higgsfield','Nano Banana','Kling','Seedance']],
-  ['Editing',['After Effects','Premiere Pro']],
+  ['Editing',['After Effects','Premiere Pro','Blender']],
   ['AI assistants',['Claude','ChatGPT','Gemini']]
 ];
 document.getElementById('grid').innerHTML=groups.map(([h,l])=>`<div class="grp"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
