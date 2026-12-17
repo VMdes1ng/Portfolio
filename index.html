@@ -325,7 +325,7 @@ if(img.complete&&!started){started=true;requestAnimationFrame(loop)}
 (()=>{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 1. client marquee, constant speed */
-const names=['KULT AFF','Traffic Devils','1win','Mellstroy Partners','ONYX','Snatch Apps','aggent','GRYZ'];
+const names=['KULT AFF','Traffic Devils','1win','Mellstroy Partners','Snatch Apps','aggent','GRYZ'];
 const t=document.getElementById('mqt');
 const seq=names.map((n,i)=>`<span class="${i%2?'':'f'}">${n}</span><span class="r" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0C10.6 6.2 13.8 9.4 20 10 13.8 10.6 10.6 13.8 10 20 9.4 13.8 6.2 10.6 0 10 6.2 9.4 9.4 6.2 10 0Z" fill="#e3161d"/></svg></span>`).join('');
 t.innerHTML=seq+seq;
