@@ -45,6 +45,16 @@ a{color:inherit}
 @keyframes csweep{0%,55%{left:-60%}85%,100%{left:130%}}
 @media(prefers-reduced-motion:reduce){.hcta .p::after{animation:none;display:none}}
 .hcta .s{position:relative;min-width:104px}.hcta .s.done{border-color:#2bd46a;color:#2bd46a}
+
+/* floating Telegram button */
+.tgf{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;box-shadow:0 10px 28px rgba(227,22,29,.45),0 2px 8px rgba(0,0,0,.5);opacity:0;transform:translateY(24px) scale(.8);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.25,1.2)}
+.tgf.on{opacity:1;transform:none;pointer-events:auto}
+.tgf svg{width:25px;height:25px;margin-left:-2px}
+.tgf::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);opacity:0}
+.tgf.on::after{animation:tgpulse 4.5s ease-out 1s infinite}
+@keyframes tgpulse{0%{transform:scale(1);opacity:.4}40%,100%{transform:scale(1.4);opacity:0}}
+@media(hover:hover){.tgf.on:hover{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.tgf::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -341,5 +351,9 @@ document.querySelectorAll('.split,.rv').forEach(e=>io.observe(e));
 })();
 </script>
 
-<script>(()=>{const e=document.querySelector(".hcta .s");if(!e)return;const t=e.querySelector("span");e.addEventListener("click",ev=>{if(!navigator.clipboard)return;ev.preventDefault();const done=()=>{e.classList.add("done");t.textContent="Copied ✓";setTimeout(()=>{e.classList.remove("done");t.textContent="Email"},1800)};navigator.clipboard.writeText("mandriukv@gmail.com").then(done,()=>{location.href=e.href})})})()</script></body>
+<script>(()=>{const e=document.querySelector(".hcta .s");if(!e)return;const t=e.querySelector("span");e.addEventListener("click",ev=>{if(!navigator.clipboard)return;ev.preventDefault();const done=()=>{e.classList.add("done");t.textContent="Copied ✓";setTimeout(()=>{e.classList.remove("done");t.textContent="Email"},1800)};navigator.clipboard.writeText("mandriukv@gmail.com").then(done,()=>{location.href=e.href})})})()</script><a class="tgf" href="https://t.me/madebyvm_design" target="_blank" rel="noopener" aria-label="Message me on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.7 12.9 2 11.4c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5Z"/></svg></a>
+<script>
+(()=>{const b=document.querySelector('.tgf');const t=()=>b.classList.toggle('on',scrollY>innerHeight*.5);addEventListener('scroll',t,{passive:true});t();})();
+</script>
+</body>
 </html>
