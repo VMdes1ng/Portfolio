@@ -236,9 +236,9 @@ lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 
 const groups=[
-  ['Design',['Photoshop','Illustrator','Figma','Canva']],
+  ['Design',['Photoshop','Figma','Canva']],
   ['AI generation',['Higgsfield','Nano Banana','Kling','Seedance']],
-  ['Editing',['After Effects','Premiere Pro','Blender']],
+  ['Editing',['Premiere Pro','Blender']],
   ['AI assistants',['Claude','ChatGPT','Gemini']]
 ];
 document.getElementById('grid').innerHTML=groups.map(([h,l])=>`<div class="grp"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
