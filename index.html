@@ -162,6 +162,20 @@ a{color:inherit}
 .foot{padding:28px clamp(16px,4vw,48px) 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);text-align:center}
 @media(max-width:560px){.foot .fs{display:none}.foot .fl{display:block;margin-top:2px}.grid{grid-template-columns:1fr 1fr}.grp{padding:20px 12px 22px 0}.grp ul{font-size:17px}.skills h2{text-align:center}.grp{text-align:center;padding:20px 6px 22px}}
 </style>
+<style>
+.grid.v3{grid-template-columns:1fr}
+.grid.v3 .grp{display:grid;grid-template-columns:220px 1fr;align-items:center;border-bottom:1px solid var(--line)}
+.grid.v3 .grp h3{margin:0!important}
+.tcore{grid-column:1/-1;font:400 clamp(28px,3vw,40px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;padding:26px 0 28px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tcore i{font-style:normal;color:var(--red)}
+.grid.v3 .grp{padding:22px 0}
+.grid.v3 .grp h3{font-size:16px}
+.pills{display:flex!important;flex-wrap:wrap;gap:12px}
+.pills li{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 18px;font-size:clamp(15px,1.25vw,18px);font-weight:600;line-height:1.2}
+@media(max-width:700px){.grid.v3 .grp{display:block}.grid.v3 .grp h3{margin:0 0 12px!important}.tcore{text-align:center;white-space:normal;font-size:clamp(30px,9vw,44px)!important;padding:28px 0 30px}.tcore span{white-space:nowrap}.grid.v3 .grp{text-align:center;padding:22px 0 24px}.grid.v3 .grp h3{font-size:14px;margin:0 0 12px}.pills{justify-content:center;gap:8px}.pills li{font-size:14px;padding:7px 14px}}
+
+@media(min-width:701px){.skills h2{text-align:center}.tcore{text-align:center}.grid.v3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.v3 .grp{display:block;text-align:center;padding:30px 16px 34px}.grid.v3 .grp+.grp{border-left:1px solid var(--line)}.grid.v3 .grp{border-bottom:0}.grid.v3 .grp h3{margin:0 0 16px!important}.pills{justify-content:center}}
+</style>
 <section class="skills" id="skills">
   <h2>Tools I work with</h2>
   <div class="grid" id="grid"></div>
@@ -235,13 +249,16 @@ document.getElementById('lbx').onclick=close;document.getElementById('lbp').oncl
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 
+const core=['Photoshop','Figma','Canva','Higgsfield'];
 const groups=[
-  ['Design',['Photoshop','Figma','Canva']],
-  ['AI generation',['Higgsfield','Nano Banana','Kling','Seedance']],
-  ['Editing',['Premiere Pro','Blender']],
-  ['AI assistants',['Claude','ChatGPT','Gemini']]
+  ['Images',['Nano Banana','ChatGPT','Gemini']],
+  ['Motion',['Kling','Seedance','Happy Wan','Magi-2','Google Veo']],
+  ['Editing & AI',['Premiere Pro','Blender','Claude']]
 ];
-document.getElementById('grid').innerHTML=groups.map(([h,l])=>`<div class="grp"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const gridEl=document.getElementById('grid');gridEl.classList.add('v3');
+gridEl.innerHTML=`<div class="tcore">${core.map(x=>`<span>${x}</span>`).join(' <i>/</i> ')}</div>`+groups.map(([h,l])=>`<div class="grp"><h3>${h}</h3><ul class="pills">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const fitCore=()=>{const c=gridEl.querySelector('.tcore');if(!c)return;c.style.fontSize='';return;c.style.fontSize='100px';const w=c.clientWidth;const sw=c.scrollWidth;c.style.fontSize=Math.min(140,Math.floor(100*w/sw*.995))+'px'};
+fitCore();addEventListener('resize',fitCore);document.fonts&&document.fonts.ready.then(fitCore);
 
 const cv=document.getElementById('rig'),ctx=cv.getContext('2d'),hero=cv.parentElement;
 const img=new Image();img.src='keychain.webp';
