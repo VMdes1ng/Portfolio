@@ -355,5 +355,13 @@ document.querySelectorAll('.split,.rv').forEach(e=>io.observe(e));
 <script>
 (()=>{const b=document.querySelector('.tgf'),c=document.getElementById('contact');let atC=false;const t=()=>b.classList.toggle('on',scrollY>innerHeight*.5&&!atC);new IntersectionObserver(e=>{atC=e[0].isIntersecting;t()},{threshold:.1}).observe(c);addEventListener('scroll',t,{passive:true});t();})();
 </script>
+<script>
+(()=>{const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');if(id.length<2)return;const el=document.querySelector(id);if(!el)return;
+ e.preventDefault();const y0=scrollY,y1=el.getBoundingClientRect().top+scrollY,d=y1-y0,dur=Math.min(1500,Math.max(800,Math.abs(d)*.35));let t0=null,stop=false;
+ const cancel=()=>stop=true;addEventListener('wheel',cancel,{once:true,passive:true});addEventListener('touchstart',cancel,{once:true,passive:true});
+ const step=ts=>{if(stop)return;if(t0===null)t0=ts;const k=Math.min(1,(ts-t0)/dur);scrollTo(0,y0+d*ease(k));if(k<1)requestAnimationFrame(step);else history.replaceState(null,'',id)};requestAnimationFrame(step);});})();
+</script>
 </body>
 </html>
